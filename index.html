@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Reviva – Clínica Família Escola | Apoio a Famílias Neurodivergentes</title>
+<meta name="description" content="O Projeto Reviva acolhe famílias com crianças neurodivergentes (TEA e TDAH) na Baixada Fluminense, oferecendo apoio psicológico, terapêutico e multidisciplinar. Junte-se a nós.">
+<meta name="keywords" content="projeto reviva, clínica família escola, apoio famílias neurodivergentes, TEA, TDAH, atendimento multidisciplinar, neurodiversidade, Baixada Fluminense, voluntariado, doação">
+<meta property="og:title" content="Projeto Reviva – Clínica Família Escola">
+<meta property="og:description" content="Acolhimento e apoio terapêutico a famílias com crianças neurodivergentes na Baixada Fluminense.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1B5E8C; --azul-prof:#123D5C; --azul-claro:#EAF3FA;
+    --branco:#FFFFFF; --off:#F7FAFD; --coral:#F4845F; --coral-d:#e26c46;
+    --verde:#2A9D8F; --texto:#2A3845; --texto-suave:#5a6b7a;
+    --radius:18px; --shadow:0 10px 30px rgba(18,61,92,.08); --max:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--texto);background:var(--branco);line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,.logo{font-family:'Poppins',sans-serif;color:var(--azul-prof);line-height:1.25}
+  h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:.6rem}
+  .lead{color:var(--texto-suave);font-size:1.06rem;max-width:680px}
+  section{padding:84px 0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .center{text-align:center;margin:0 auto}
+  a{color:var(--azul);text-decoration:none}
+  .infinity{background:linear-gradient(90deg,#E63946,#F4A261,#E9C46A,#2A9D8F,#1B5E8C,#7B5EA7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+
+  /* buttons */
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;font-family:'Inter';font-size:1rem;cursor:pointer;border:2px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(244,132,95,.35)}
+  .btn-primary:hover{background:var(--coral-d);transform:translateY(-2px)}
+  .btn-blue{background:var(--azul);color:#fff;box-shadow:0 8px 20px rgba(27,94,140,.3)}
+  .btn-blue:hover{background:var(--azul-prof);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--azul);border-color:var(--azul)}
+  .btn-outline:hover{background:var(--azul);color:#fff;transform:translateY(-2px)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e7eef5}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:var(--max);margin:0 auto}
+  .logo{font-size:1.5rem;font-weight:800;color:var(--azul);display:flex;align-items:center;gap:8px}
+  .logo span{font-size:1.4rem}
+  .logo-text{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.45rem;color:var(--azul);letter-spacing:-.3px}
+  @media(max-width:520px){.logo-text{font-size:1.2rem}}
+  .menu{display:flex;gap:26px;align-items:center;list-style:none}
+  .menu a{color:var(--texto);font-weight:500;font-size:.96rem}
+  .menu a:hover{color:var(--azul)}
+  .menu .btn{padding:10px 20px}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--azul);cursor:pointer}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--azul-claro) 0%,#fff 70%);padding:96px 0 80px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:18px}
+  .hero p{font-size:1.12rem;color:var(--texto-suave);margin-bottom:28px;max-width:560px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{aspect-ratio:3/4;max-width:380px;margin:0 auto;border-radius:30px;background:linear-gradient(135deg,#dceaf6,#fff);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .hero-art .sym{font-size:clamp(5rem,12vw,9rem);font-weight:800}
+  .hero-art small{position:absolute;bottom:22px;color:var(--texto-suave);font-size:.85rem}
+
+  /* impact band */
+  .impact{background:var(--azul);color:#fff;padding:48px 0}
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .impact .num{font-family:'Poppins';font-size:2.2rem;font-weight:800;color:#fff}
+  .impact .lbl{font-size:.92rem;opacity:.9}
+
+  /* cards */
+  .grid{display:grid;gap:22px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid #e9f0f6;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .18s}
+  .card:hover{transform:translateY(-4px)}
+  .card .ic{font-size:1.9rem;margin-bottom:10px;display:block}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card p{color:var(--texto-suave);font-size:.96rem}
+  .soft{background:var(--off)}
+  .alt{background:var(--azul-claro)}
+
+  .value{text-align:center}
+  .value .ic{font-size:2.1rem}
+
+  /* lista para quem */
+  .list-check{list-style:none;display:grid;gap:12px;max-width:760px;margin-top:18px}
+  .list-check li{background:#fff;border:1px solid #e9f0f6;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+  .list-check li::before{content:"♥";color:var(--coral);font-size:1.1rem;line-height:1.5}
+
+  /* team */
+  .team-card{text-align:center}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--azul-claro),#cfe2f3);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--azul)}
+
+  /* testimonials */
+  .quote{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border-left:5px solid var(--coral)}
+  .quote p{font-style:italic;color:var(--texto);margin-bottom:14px}
+  .quote .who{font-weight:600;color:var(--azul-prof);font-style:normal;font-size:.95rem}
+
+  /* help */
+  .help-card{text-align:center;border-top:5px solid var(--verde)}
+  .help-card:nth-child(2){border-top-color:var(--coral)}
+  .help-card:nth-child(3){border-top-color:var(--azul)}
+
+  /* final band */
+  .final{background:linear-gradient(135deg,var(--azul-prof),var(--azul));color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:rgba(255,255,255,.9);max-width:620px;margin:10px auto 26px}
+  .final .btn-outline{color:#fff;border-color:#fff}
+  .final .btn-outline:hover{background:#fff;color:var(--azul)}
+
+  /* form */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form{display:grid;gap:14px;background:#fff;padding:30px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  label{font-weight:600;font-size:.9rem;color:var(--azul-prof);margin-bottom:-6px}
+  input,select,textarea{font-family:'Inter';font-size:1rem;padding:12px 14px;border:1.5px solid #d8e3ed;border-radius:12px;width:100%;background:var(--off)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);background:#fff}
+  textarea{resize:vertical;min-height:110px}
+  .contact-info{display:grid;gap:16px}
+  .contact-info .row{display:flex;gap:12px;align-items:center;font-size:1rem}
+  .contact-info .row span:first-child{font-size:1.3rem}
+  .ok{display:none;background:#e7f6f3;color:#1c7268;border-radius:12px;padding:12px;text-align:center;font-weight:600}
+
+  /* footer */
+  footer{background:var(--azul-prof);color:#cfe0ee;padding:54px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:12px}
+  footer a{color:#cfe0ee;display:block;margin-bottom:7px;font-size:.94rem}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:34px;padding-top:18px;text-align:center;font-size:.85rem;color:#a9c2d6}
+
+  /* responsive */
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr}.hero-art{max-width:380px;margin:0 auto}
+    .g4{grid-template-columns:repeat(2,1fr)}.impact-grid{grid-template-columns:repeat(2,1fr);gap:30px}
+    .g3{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}
+    .menu{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;gap:14px;border-bottom:1px solid #e7eef5}
+    .menu.open{display:flex}.burger{display:block}
+  }
+  @media(max-width:520px){.g4,.g2,.foot-grid{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a href="#inicio" class="logo"><img src="logo-reviva.png" alt="Logo Projeto Reviva" style="height:46px;width:auto"><span class="logo-text">Projeto Reviva</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#missao">Missão</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#ajudar">Como Ajudar</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#ajudar" class="btn btn-primary">Quero Apoiar</a></li>
+    </ul>
+    <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Um lugar de acolhimento para famílias que florescem em sua diversidade.</h1>
+      <p>O Projeto Reviva oferece escuta, cuidado e apoio terapêutico a famílias com crianças neurodivergentes na Baixada Fluminense. Aqui, cada família encontra orientação, esperança e um time que caminha ao seu lado.</p>
+      <div class="hero-cta">
+        <a href="#ajudar" class="btn btn-primary">Quero Apoiar o Reviva</a>
+        <a href="#sobre" class="btn btn-outline">Quero Saber Mais</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="vera-cruz.jpg" alt="Dra. Vera Cruz, idealizadora e presidente do Projeto Reviva" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:30px">
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="wrap impact-grid">
+    <div><div class="num">[—]</div><div class="lbl">Famílias acolhidas</div></div>
+    <div><div class="num">[—]</div><div class="lbl">Profissionais voluntários</div></div>
+    <div><div class="num">[—]</div><div class="lbl">Atendimentos realizados</div></div>
+    <div><div class="num">6</div><div class="lbl">Áreas de especialidade</div></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap">
+    <h2>Sobre o Reviva</h2>
+    <p class="lead" style="margin-bottom:18px">O Projeto Reviva – Clínica Família Escola nasceu de um sonho da Dra. Vera Cruz: criar um espaço onde nenhuma família precise enfrentar sozinha os desafios de cuidar de uma criança neurodivergente.</p>
+    <p style="max-width:760px;color:var(--texto-suave);margin-bottom:14px">Somos uma iniciativa social dedicada a acolher, orientar e apoiar famílias — especialmente aquelas que convivem com o Transtorno do Espectro Autista (TEA), o TDAH e outras formas de neurodivergência. Acreditamos que toda criança merece ser compreendida em seu próprio ritmo e que toda família merece ser amparada com respeito, escuta e cuidado.</p>
+    <p style="max-width:760px;color:var(--texto-suave)">Mais do que uma clínica, somos uma família que acolhe e que caminha junto. Unimos profissionais voluntários de diferentes áreas da saúde e da educação para oferecer, de forma humanizada, o suporte que muitas famílias buscam e nem sempre encontram.</p>
+  </div>
+</section>
+
+<!-- MISSAO -->
+<section id="missao" class="alt">
+  <div class="wrap">
+    <h2 class="center">Nossa Missão</h2>
+    <p class="lead center" style="margin-bottom:38px">Promover um espaço inclusivo e acolhedor para famílias, especialmente aquelas com crianças neurodivergentes, oferecendo escuta ativa, suporte terapêutico, orientação especializada e atendimento multidisciplinar.</p>
+    <div class="grid g4">
+      <div class="card value"><span class="ic">🤝</span><h3>Acolhimento</h3><p>Recebemos cada família com empatia, sem julgamentos, respeitando sua história.</p></div>
+      <div class="card value"><span class="ic infinity">∞</span><h3>Inclusão</h3><p>Celebramos a neurodiversidade como parte natural da experiência humana.</p></div>
+      <div class="card value"><span class="ic">💙</span><h3>Cuidado integral</h3><p>Olhamos para a criança e para a família como um todo.</p></div>
+      <div class="card value"><span class="ic">🌱</span><h3>Esperança</h3><p>Acreditamos no potencial de cada criança e no poder do apoio certo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section id="porque">
+  <div class="wrap">
+    <h2>Por que o Reviva é necessário</h2>
+    <p style="max-width:780px;color:var(--texto-suave);margin-bottom:14px">Muitas famílias em situação de vulnerabilidade enfrentam barreiras reais para acessar aquilo que deveria ser um direito: diagnóstico, apoio psicológico, serviços de saúde adequados e orientação especializada.</p>
+    <p style="max-width:780px;color:var(--texto-suave);margin-bottom:14px">As filas são longas. Os custos, muitas vezes, inviáveis. E a informação, escassa. Enquanto isso, crianças neurodivergentes deixam de receber o cuidado precoce que faz toda a diferença em seu desenvolvimento — e suas famílias seguem sobrecarregadas, sem rede de apoio.</p>
+    <p style="max-width:780px;color:var(--texto-suave)">O Reviva existe para preencher esse vão. Levamos atendimento multidisciplinar, escuta qualificada e orientação a quem mais precisa, na Baixada Fluminense, com profissionais voluntários comprometidos com a transformação social. Cada atendimento é um passo para que nenhuma família se sinta sozinha.</p>
+  </div>
+</section>
+
+<!-- SERVICOS -->
+<section id="servicos" class="soft">
+  <div class="wrap">
+    <h2 class="center">Nossas Áreas de Atuação</h2>
+    <p class="lead center" style="margin-bottom:40px">Reunimos diferentes especialidades em um só lugar para oferecer um cuidado completo e integrado a cada família.</p>
+    <div class="grid g3">
+      <div class="card"><span class="ic">🧠</span><h3>Psicologia</h3><p>Acompanhamento emocional para crianças e familiares, com escuta ativa e estratégias de apoio.</p></div>
+      <div class="card"><span class="ic">📚</span><h3>Neuropsicopedagogia</h3><p>Apoio ao desenvolvimento da aprendizagem, respeitando o ritmo de cada criança.</p></div>
+      <div class="card"><span class="ic">🤸</span><h3>Fisioterapia</h3><p>Estímulo ao desenvolvimento motor e à qualidade de vida.</p></div>
+      <div class="card"><span class="ic">🥗</span><h3>Nutrição</h3><p>Orientação alimentar voltada às necessidades específicas de cada criança e família.</p></div>
+      <div class="card"><span class="ic">💬</span><h3>Psicanálise</h3><p>Espaço de escuta profunda para compreender e elaborar as vivências da família.</p></div>
+      <div class="card"><span class="ic">📋</span><h3>Avaliações neuropsicológicas e emocionais</h3><p>Apoio na compreensão do desenvolvimento e na construção de caminhos de cuidado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="wrap">
+    <h2 class="center">Nossa Equipe Multidisciplinar</h2>
+    <p class="lead center" style="margin-bottom:40px">Um time de profissionais voluntários movidos por um mesmo propósito: cuidar. Psicólogos, terapeutas, neuropsicopedagogos, fisioterapeutas, nutricionistas e psicanalistas doam tempo e conhecimento para que cada família receba atendimento humano e cheio de afeto.</p>
+    <div class="grid g4">
+      <div class="card team-card"><div class="avatar" style="overflow:hidden"><img src="vera-cruz.jpg" alt="Dra. Vera Cruz" style="width:100%;height:100%;object-fit:cover;object-position:center top"></div><h3>Dra. Vera Cruz</h3><p>Idealizadora e Presidente</p></div>
+      <div class="card team-card"><div class="avatar">👤</div><h3>[Nome]</h3><p>Psicólogo(a) voluntário(a)</p></div>
+      <div class="card team-card"><div class="avatar">👤</div><h3>[Nome]</h3><p>Neuropsicopedagogo(a)</p></div>
+      <div class="card team-card"><div class="avatar">👤</div><h3>[Nome]</h3><p>Nutricionista voluntário(a)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="paraquem" class="alt">
+  <div class="wrap">
+    <h2>Para Quem é o Reviva</h2>
+    <p class="lead">O Reviva é para toda família que precisa de apoio e acolhimento no cuidado de uma criança neurodivergente.</p>
+    <ul class="list-check">
+      <li>Famílias com crianças com TEA (Transtorno do Espectro Autista)</li>
+      <li>Famílias com crianças com TDAH</li>
+      <li>Famílias que buscam diagnóstico e não sabem por onde começar</li>
+      <li>Famílias em situação de vulnerabilidade social, sem acesso a serviços especializados</li>
+      <li>Pais, mães e cuidadores que precisam de escuta, orientação e uma rede de apoio</li>
+    </ul>
+    <div style="margin-top:26px"><a href="#contato" class="btn btn-blue">Fale Conosco</a></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="wrap">
+    <h2 class="center">Histórias que nos Movem</h2>
+    <p class="lead center" style="margin-bottom:40px">Por trás de cada atendimento existe uma história de superação.</p>
+    <div class="grid g3">
+      <div class="quote"><p>"[Inserir depoimento — ex.: No Reviva encontramos o acolhimento que procurávamos há anos. Hoje meu filho tem apoio e eu tenho esperança.]"</p><div class="who">— [Nome], mãe de criança atendida</div></div>
+      <div class="quote"><p>"[Inserir depoimento — ex.: Ser voluntária no Reviva mudou minha forma de enxergar o cuidado. Damos muito, mas recebemos ainda mais.]"</p><div class="who">— [Nome], voluntária</div></div>
+      <div class="quote"><p>"[Inserir depoimento]"</p><div class="who">— [Nome], [relação com o projeto]</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO AJUDAR -->
+<section id="ajudar" class="soft">
+  <div class="wrap">
+    <h2 class="center">Como Você Pode Ajudar</h2>
+    <p class="lead center" style="margin-bottom:40px">O Reviva só existe porque pessoas como você acreditam que o cuidado deve chegar a todos. Há muitas formas de fazer parte dessa transformação.</p>
+    <div class="grid g3">
+      <div class="card help-card"><span class="ic">🙌</span><h3>Seja Voluntário</h3><p>Doe seu tempo e talento. Profissionais e apoiadores são sempre bem-vindos.</p><br><a href="#contato" class="btn btn-outline">Quero Ser Voluntário</a></div>
+      <div class="card help-card"><span class="ic">💛</span><h3>Faça uma Doação</h3><p>Sua contribuição mantém os atendimentos e alcança mais famílias.</p><br><a href="[Inserir link de doação]" class="btn btn-primary">Quero Fazer uma Doação</a></div>
+      <div class="card help-card"><span class="ic">🤝</span><h3>Seja Parceiro</h3><p>Empresas e instituições podem ampliar nosso impacto social.</p><br><a href="#contato" class="btn btn-blue">Seja Parceiro</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL BAND -->
+<section class="final">
+  <div class="wrap">
+    <h2>Junte-se a nós para fazer a diferença</h2>
+    <p>Cada gesto de apoio transforma a vida de uma família. Faça parte dessa corrente de cuidado e esperança.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a href="[Inserir link de doação]" class="btn btn-primary">Quero Fazer uma Doação</a>
+      <a href="#contato" class="btn btn-outline">Quero Ser Voluntário</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap">
+    <h2 class="center">Fale Conosco</h2>
+    <p class="lead center" style="margin-bottom:40px">Quer ser acolhido, ajudar ou saber mais? Estamos aqui para você.</p>
+    <div class="form-grid">
+      <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset();">
+        <div><label for="nome">Nome</label><input id="nome" type="text" placeholder="Seu nome completo" required></div>
+        <div><label for="email">E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com" required></div>
+        <div><label for="zap">WhatsApp</label><input id="zap" type="tel" placeholder="(00) 00000-0000"></div>
+        <div><label for="interesse">Tipo de interesse</label>
+          <select id="interesse">
+            <option>Quero atendimento para minha família</option>
+            <option>Quero ser voluntário(a)</option>
+            <option>Quero fazer uma doação</option>
+            <option>Quero ser parceiro(a)</option>
+            <option>Imprensa</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div><label for="msg">Mensagem</label><textarea id="msg" placeholder="Conte um pouco como podemos te ajudar ou como você gostaria de ajudar."></textarea></div>
+        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+        <div class="ok">Recebemos sua mensagem com carinho 💙 Em breve entraremos em contato.</div>
+      </form>
+      <div class="contact-info">
+        <h3>Outros canais</h3>
+        <div class="row"><span>📍</span><span>[Inserir endereço] — Baixada Fluminense / RJ</span></div>
+        <div class="row"><span>📱</span><a href="https://wa.me/5521983681766" target="_blank" rel="noopener">+55 21 98368-1766 (WhatsApp)</a></div>
+        <div class="row"><span>✉️</span><a href="mailto:draveracruznorteoffice@gmail.com">draveracruznorteoffice@gmail.com</a></div>
+        <div class="row"><span>🕐</span><span>[Inserir horário de atendimento]</span></div>
+        <div class="row"><span>🔗</span><span>Instagram · Facebook — [Inserir links]</span></div>
+        <p style="font-size:.85rem;color:var(--texto-suave);margin-top:8px">Seus dados estão seguros e serão usados apenas para contato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <img src="logo-reviva.png" alt="Logo Projeto Reviva" style="height:72px;width:auto;background:#fff;border-radius:50%;padding:4px;margin-bottom:12px">
+      <p style="font-size:.92rem">Projeto Reviva – Clínica Família Escola. Um espaço de acolhimento para famílias neurodivergentes na Baixada Fluminense. Idealizado pela Dra. Vera Cruz.</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#ajudar">Como Ajudar</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a href="https://wa.me/5521983681766" target="_blank" rel="noopener">+55 21 98368-1766</a><a href="mailto:draveracruznorteoffice@gmail.com">draveracruznorteoffice@gmail.com</a><a href="#contato">[Inserir endereço]</a>
+    </div>
+    <div>
+      <h4>Redes</h4>
+      <a href="#">Instagram</a><a href="#">Facebook</a><a href="[Inserir link de doação]">Faça uma doação</a>
+    </div>
+  </div>
+  <div class="foot-bottom wrap">
+    © <span id="ano"></span> Projeto Reviva – Clínica Família Escola. Todos os direitos reservados. · CNPJ: [Inserir CNPJ] · Feito com cuidado, para quem cuida.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('ano').textContent=new Date().getFullYear();
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
